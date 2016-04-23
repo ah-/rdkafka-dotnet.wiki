@@ -1,5 +1,18 @@
 # FAQ
 
+See also https://github.com/edenhill/librdkafka/blob/master/INTRODUCTION.md and https://github.com/edenhill/librdkafka/wiki.
+
+## Something strange is going on, how do I find out what RdKafka is doing?
+
+Set the `debug` config option to get detailed log information about internals.
+See https://github.com/edenhill/librdkafka/blob/master/CONFIGURATION.md for all supported values.
+
+```csharp
+var config = new Config();
+config["debug"] = "all";
+using (Producer producer = new Producer(config, brokerList))
+```
+
 ## How can I control where a consumer starts?
 
 When using a balanced consumer with `Subscribe` you can override the committed offsets in the OnPartitionsAssigned event, by modifying the default partition assignment before passing it to `Assign`.
