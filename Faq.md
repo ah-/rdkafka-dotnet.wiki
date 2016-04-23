@@ -28,3 +28,7 @@ consumer.OnPartitionsAssigned += (obj, partitions) => {
     consumer.Assign(fromBeginning);
 };
 ```
+
+### How can I detect that all brokers are down?
+
+Subscribe to the `OnError` event on the `Consumer`/`Producer`, which will fire `ErrorCode._ALL_BROKERS_DOWN`.
