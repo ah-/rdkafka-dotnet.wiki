@@ -17,7 +17,7 @@ using (Producer producer = new Producer(config, brokerList))
 
 This is caused by roundtrip latency. If you wait for every message to be delivered and acknowledged before sending the next one, throughput will be low.
 
-The trick is to not immediately await each send individually but to have many produce requests in flight simultaneously. librdkafka will then batch up your messages and send them in bulk for you, automatically.
+The trick is to not immediately await each send individually but to have many produce requests in flight simultaneously. librdkafka will then batch up your messages and send them in bulk for you.
 
 See [SimpleProducer/Program.cs](https://github.com/ah-/rdkafka-dotnet/blob/master/examples/SimpleProducer/Program.cs) for an example of how to use e.g. `ContinueWith` to avoid the roundtrip latency.
 
