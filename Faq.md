@@ -1,5 +1,3 @@
-# FAQ
-
 See also https://github.com/edenhill/librdkafka/blob/master/INTRODUCTION.md and https://github.com/edenhill/librdkafka/wiki.
 
 ### Something strange is going on, how do I find out what RdKafka is doing?
