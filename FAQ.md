@@ -38,3 +38,7 @@ consumer.OnPartitionsAssigned += (obj, partitions) => {
 ### How can I detect that all brokers are down?
 
 Subscribe to the `OnError` event on the `Consumer`/`Producer`, which will fire `ErrorCode._ALL_BROKERS_DOWN`.
+
+### How can I fix `HRESULT:0x8007007E` exception during LibRdKafka initialization on production server?
+
+Install [Visual C++ 2013 Redistributable Packages](https://www.microsoft.com/en-US/download/details.aspx?id=40784)
